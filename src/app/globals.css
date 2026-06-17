@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #3c3c3c;
+
+  /* Brand palette (Duolingo-inspired) */
+  --brand: #58cc02;
+  --brand-dark: #58a700;
+  --brand-darker: #4b9c00;
+  --brand-soft: #d7ffb8;
+
+  --feather-blue: #1cb0f6;
+  --feather-blue-dark: #1899d6;
+  --macaw: #1cb0f6;
+  --cardinal: #ff4b4b;
+  --cardinal-dark: #ea2b2b;
+  --bee: #ffc800;
+  --bee-dark: #e6a800;
+  --fox: #ff9600;
+  --beetle: #ce82ff;
+
+  --wing: #e5e5e5;
+  --hare: #afafaf;
+  --eel: #4b4b4b;
+  --snow: #f7f7f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-darker: var(--brand-darker);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-feather: var(--feather-blue);
+  --color-feather-dark: var(--feather-blue-dark);
+  --color-macaw: var(--macaw);
+  --color-cardinal: var(--cardinal);
+  --color-cardinal-dark: var(--cardinal-dark);
+  --color-bee: var(--bee);
+  --color-bee-dark: var(--bee-dark);
+  --color-fox: var(--fox);
+  --color-beetle: var(--beetle);
+
+  --color-wing: var(--wing);
+  --color-hare: var(--hare);
+  --color-eel: var(--eel);
+  --color-snow: var(--snow);
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Chunky "3D" button shared style */
+.btn-3d {
+  @apply relative inline-flex items-center justify-center rounded-2xl font-extrabold uppercase tracking-wide transition-all duration-100 select-none;
+  border-bottom-width: 4px;
+}
+.btn-3d:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.btn-3d:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* hide scrollbars where we want clean rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 0.18s ease-out;
+}
+
+@keyframes bounce-in {
+  0% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-bounce-in {
+  animation: bounce-in 0.25s ease-out;
+}
